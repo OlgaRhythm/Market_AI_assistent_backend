@@ -63,12 +63,13 @@ export enum RequestCategory {
 
 
 export const NeedOrderDetailsCategories = [
-  // DELIVERY
+  // DELIVERY — не включены shipping_costs: это вопрос про стоимость доставки
+  // в принципе (зависит от веса/направления/способа, не от конкретного
+  // заказа), а не про доставку уже оформленного заказа.
   RequestCategory.damaged_delivery,
   RequestCategory.delivery_issue,
   RequestCategory.delivery_time,
   RequestCategory.missing_item,
-  RequestCategory.shipping_costs,
   RequestCategory.track_delivery,
   RequestCategory.wrong_item,
   // ORDER
@@ -76,11 +77,10 @@ export const NeedOrderDetailsCategories = [
   RequestCategory.change_order,
   RequestCategory.request_invoice,
   RequestCategory.track_order,
-  // RETURNS
-  RequestCategory.refund_policy,
+  // RETURNS — не включены refund_policy/return_policy: это общие правила
+  // возврата/возмещения, одинаковые для всех, не статус конкретного заказа.
   RequestCategory.refund_status,
   RequestCategory.request_refund,
-  RequestCategory.return_policy,
   RequestCategory.return_product,
   RequestCategory.return_product_in_store,
   RequestCategory.return_product_online,
