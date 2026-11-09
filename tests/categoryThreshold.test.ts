@@ -22,22 +22,16 @@ test('CategoryThresholdRepository читает порог confidence из БД �
 
     const repo = new CategoryThresholdRepository();
 
-    // Высокая стоимость ошибки (ORDER) -> высокий порог.
     assert.equal(await repo.getRequiredConfidence(RequestCategory.track_order), 0.85);
-    // Низкая стоимость ошибки (SALES) -> низкий порог.
     assert.equal(await repo.getRequiredConfidence(RequestCategory.sales_period), 0.4);
-    // Средняя стоимость ошибки (PRODUCT) -> средний порог.
     assert.equal(await repo.getRequiredConfidence(RequestCategory.product_information), 0.65);
 
-    // Порог можно изменить прямо в БД без правки кода.
     await CategoryThreshold.update(
       { confidenceThreshold: 0.5 },
       { where: { intent: 'track_order' } },
     );
     assert.equal(await repo.getRequiredConfidence(RequestCategory.track_order), 0.5);
 
-    // Если для категории нет строки в БД — безопасный дефолт (высокий порог),
-    // а не ошибка и не "ответить всегда".
     await CategoryThreshold.destroy({ where: { intent: 'sales_period' } });
     assert.equal(await repo.getRequiredConfidence(RequestCategory.sales_period), 0.85);
   } finally {

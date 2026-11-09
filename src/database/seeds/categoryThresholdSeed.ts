@@ -1,7 +1,3 @@
-// Стартовые значения таблицы category_confidence_thresholds — применяются только
-// при первом запуске (если таблица пуста). Дальше порог живёт в БД и правится
-// там, без изменения кода.
-
 interface CategorySeed {
   category: string;
   intents: string[];

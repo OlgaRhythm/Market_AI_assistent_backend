@@ -12,8 +12,6 @@ import { SupportService } from '../src/api/support/support.service';
 
 const valid = { message: 'hello', userId: 5, sessionId: 10 };
 
-// Фиксированный порог для юнит-тестов — реальные пороги по категориям проверяются
-// отдельно, через categoryThreshold.repository.test.ts.
 const fixedThresholdRepository = { getRequiredConfidence: async () => 0.85 };
 
 test('DTO проверяет обязательные поля, типы и длину сообщения', async () => {
@@ -293,10 +291,7 @@ test('границы уверенности классификации соот�
   const cases = [
     [0, ResponseType.DETAILSREQUEST],
     [0.3, ResponseType.DETAILSREQUEST],
-    // Ниже порога категории (0.85 для track_order, ORDER = Высокая стоимость ошибки) —
-    // уточнение, а не угадывание ответа, даже если confidence уже выше старого 0.3.
     [0.3001, ResponseType.DETAILSREQUEST],
-    // confidence достаточен, но orderId не передан — запрос номера заказа.
     [0.85, ResponseType.ORDERINFOREQUEST],
     [0.8501, ResponseType.ORDERINFOREQUEST],
   ] as const;
@@ -308,7 +303,6 @@ test('границы уверенности классификации соот�
     assert.equal(result.type, expected, `confidence=${confidence}`);
   }
 
-  // При достаточной уверенности и переданном orderId для order-категории — реальный ответ.
   const withOrder = setup(RequestCategory.track_order, 0.9, {
     orderComposition: 'book',
     status: 'created',

@@ -18,10 +18,6 @@ import { escalationsTotal, supportResponsesTotal } from '../common/metrics';
 import { SessionAccessDeniedError } from './support.errors';
 import { UnsupportedLanguageError } from '../gateway/gateway.errors';
 
-// Короткий текст на другом языке (приветствие и т.п.) — ничего не поясняет,
-// проще попросить переформулировать на английском. Развёрнутый запрос на
-// другом языке — это реальная просьба за помощью, с которой лучше разберётся
-// оператор, чем молчаливый отказ.
 const NON_ENGLISH_ESCALATION_LENGTH = 15;
 
 @injectable()
@@ -70,9 +66,6 @@ export class SupportService implements ISupportService {
         const classification = await this.gatewayService.getAICategory(context, traceId);
         const category = classification.category;
 
-        // Порог уверенности настраивается в БД (category_confidence_thresholds)
-        // по интенту — чем дороже ошибиться в категории, тем выше нужен confidence,
-        // чтобы отвечать напрямую, а не уточнять вопрос.
         const requiredConfidence = category !== null
             ? await this.categoryThresholdRepository.getRequiredConfidence(category)
             : 1;

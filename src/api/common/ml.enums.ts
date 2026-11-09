@@ -63,9 +63,7 @@ export enum RequestCategory {
 
 
 export const NeedOrderDetailsCategories = [
-  // DELIVERY — не включены shipping_costs: это вопрос про стоимость доставки
-  // в принципе (зависит от веса/направления/способа, не от конкретного
-  // заказа), а не про доставку уже оформленного заказа.
+  // DELIVERY
   RequestCategory.damaged_delivery,
   RequestCategory.delivery_issue,
   RequestCategory.delivery_time,
@@ -77,8 +75,7 @@ export const NeedOrderDetailsCategories = [
   RequestCategory.change_order,
   RequestCategory.request_invoice,
   RequestCategory.track_order,
-  // RETURNS — не включены refund_policy/return_policy: это общие правила
-  // возврата/возмещения, одинаковые для всех, не статус конкретного заказа.
+  // RETURNS
   RequestCategory.refund_status,
   RequestCategory.request_refund,
   RequestCategory.return_product,
@@ -86,14 +83,9 @@ export const NeedOrderDetailsCategories = [
   RequestCategory.return_product_online,
 ];
 
-// Интенты, которые описывают действие, а не информацию — бот физически не
-// может выполнить их (нет кода для отмены/изменения заказа или аккаунта),
-// поэтому сразу передаёт оператору, а не пытается сгенерировать ответ.
 export const ActionOnlyCategories = [
-  // ORDER
   RequestCategory.cancel_order,
   RequestCategory.change_order,
-  // ACCOUNT
   RequestCategory.change_account,
   RequestCategory.close_account,
   RequestCategory.open_account,

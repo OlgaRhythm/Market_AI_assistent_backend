@@ -3,8 +3,6 @@ import { ICategoryThresholdRepository } from './categoryThreshold.repository.int
 import { RequestCategory } from './ml.enums';
 import { CategoryThreshold } from '../../database/models/categoryThreshold';
 
-// Безопасный дефолт, если категория ещё не настроена в БД — лучше лишний раз
-// уточнить вопрос, чем ответить напрямую без известной стоимости ошибки.
 const DEFAULT_REQUIRED_CONFIDENCE = 0.85;
 
 @injectable()
