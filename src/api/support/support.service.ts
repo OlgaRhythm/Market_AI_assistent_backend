@@ -18,8 +18,6 @@ import { escalationsTotal, supportResponsesTotal } from '../common/metrics';
 import { SessionAccessDeniedError } from './support.errors';
 import { UnsupportedLanguageError } from '../gateway/gateway.errors';
 
-const NON_ENGLISH_ESCALATION_LENGTH = 15;
-
 @injectable()
 export class SupportService implements ISupportService {
     constructor(
@@ -44,9 +42,7 @@ export class SupportService implements ISupportService {
         } catch (error) {
             if (error instanceof UnsupportedLanguageError) {
                 await this.saveMessage(requestData, session.id);
-                const response = requestData.message.length > NON_ENGLISH_ESCALATION_LENGTH
-                    ? await this.answerThatSentToOperator(requestData, traceId, 'unsupported_language')
-                    : await this.answerThatNeedEnglishQuestion(requestData);
+                const response = await this.answerThatNeedEnglishQuestion(requestData);
                 return this.completeResponse(response, started, traceId);
             }
             throw error;
@@ -203,7 +199,7 @@ export class SupportService implements ISupportService {
     async answerThatNeedEnglishQuestion (requestData: SupportRequestDto): Promise<SupportResponseDto>{
             return {
                   type: ResponseType.DETAILSREQUEST,
-                  text: "Please write your question in English."
+                  text: "The assistant currently only understands English. Please rephrase your message in English and try again."
             }
     }
 

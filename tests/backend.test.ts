@@ -188,7 +188,7 @@ test('строка 8: проверка владения заказом даёт 
   assert.deepEqual(foreignResponse, nonexistentResponse);
 });
 
-test('короткий текст на другом языке просит переформулировать на английском, длинный — эскалируется', async () => {
+test('текст на другом языке всегда просит переформулировать на английском, независимо от длины', async () => {
   const { UnsupportedLanguageError } = await import('../src/api/gateway/gateway.errors');
 
   function setupWithLanguageError() {
@@ -224,8 +224,8 @@ test('короткий текст на другом языке просит пе
   const longResult = await long.service.handleSupportRequest(
     { ...valid, message: 'Hola, necesito ayuda con mi pedido por favor' } as any,
   );
-  assert.equal(longResult.type, ResponseType.OPERATOR);
-  assert.ok(long.calls.some((call) => call[0] === 'operator'));
+  assert.equal(longResult.type, ResponseType.DETAILSREQUEST);
+  assert.ok(!long.calls.some((call) => call[0] === 'operator'));
 });
 
 test('cancel_order эскалируется оператору напрямую, без запроса заказа', async () => {
