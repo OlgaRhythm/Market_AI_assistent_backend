@@ -36,7 +36,7 @@ Backend обращается к ML API, работающему на хост-к�
 { orderComposition: 'pillow', status: 'created', deliveryDate: new Date(), userId: '7' }
 ```
 
-Для ответов AI также запустите локальный FastAPI ML-сервис и Ollama. (Подробности в репозитории [ai-assistant](https://gitlab.com/Elitra/ai-assistant))
+Для ответов AI также запустите локальный FastAPI ML-сервис и Ollama. (Подробности в репозитории [ai-assistant](https://github.com/Leemoon228/ai-assistant))
 
 Для запросов о заказах backend попросит `orderId`; прочие ответы генерирует Ollama из подходящей статьи базы знаний. `sessionId` — внешний ID сессии. Для доступа к заказу `userId` должен совпадать с его владельцем.
 

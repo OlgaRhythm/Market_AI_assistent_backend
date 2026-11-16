@@ -9,6 +9,8 @@ export class Session extends Model {
   public createDate!: Date;
   public closeDate!: Date;
   public status!: number;
+  public pendingCategory!: number | null;
+  public pendingIntent!: string | null;
 
   static associate(models: { Message: typeof Message }) {
     this.hasMany(models.Message, {
@@ -48,6 +50,14 @@ Session.init(
         type: DataTypes.SMALLINT,
         defaultValue: 1,
         allowNull: false,
+    },
+    pendingCategory: {
+        type: DataTypes.INTEGER,
+        allowNull: true,
+    },
+    pendingIntent: {
+        type: DataTypes.STRING,
+        allowNull: true,
     }
   },
   {

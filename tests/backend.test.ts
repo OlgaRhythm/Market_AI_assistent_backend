@@ -87,6 +87,10 @@ function setup(
     updateStatus: async (...args: any[]) => {
       calls.push(['status', ...args]);
     },
+
+    updatePendingClassification: async (...args: any[]) => {
+      calls.push(['pendingClassification', ...args]);
+    },
   };
 
   const orders = {

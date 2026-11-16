@@ -46,4 +46,8 @@ export class SessionRepository implements ISessionRepository {
         }
 
     }
+
+    async updatePendingClassification(sessionId: number, userId: number, category: number | null, intent: string | null){
+        await Session.update({ pendingCategory: category, pendingIntent: intent }, { where: { sessionId, userId } })
+    }
 }

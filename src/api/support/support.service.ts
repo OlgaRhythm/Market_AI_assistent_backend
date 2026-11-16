@@ -63,25 +63,42 @@ export class SupportService implements ISupportService {
         let context = ((session.messages || []).map((item: any) => item.text).join('. ')) + requestData.message;
         let orderContext: string | undefined;
 
-        const classification = await this.gatewayService.getAICategory(context, traceId);
-        const category = classification.category;
+        const canReusePendingClassification = requestData.orderId != null
+            && session.pendingCategory != null
+            && session.pendingIntent != null;
 
-        const requiredConfidence = category !== null
-            ? await this.categoryThresholdRepository.getRequiredConfidence(category)
-            : 1;
+        let category: RequestCategory | null;
+        let intent: string;
 
-        if (category === null || classification.confidence < requiredConfidence) {
-          const response = await this.answerThatNeedMoreQuestionInfo(requestData);
-          return this.completeResponse(response, started, traceId);
+        if (canReusePendingClassification) {
+            category = session.pendingCategory as RequestCategory;
+            intent = session.pendingIntent as string;
+            log(traceId, 'reusing pending classification', { category, intent, orderId: requestData.orderId });
+        } else {
+            const classification = await this.gatewayService.getAICategory(context, traceId);
+            category = classification.category;
+            intent = classification.intent;
+
+            const requiredConfidence = category !== null
+                ? await this.categoryThresholdRepository.getRequiredConfidence(category)
+                : 1;
+
+            if (category === null || classification.confidence < requiredConfidence) {
+              await this.sessionRepository.updatePendingClassification(requestData.sessionId, requestData.userId, null, null);
+              const response = await this.answerThatNeedMoreQuestionInfo(requestData);
+              return this.completeResponse(response, started, traceId);
+            }
         }
 
         if (ActionOnlyCategories.includes(category)) {
+            await this.sessionRepository.updatePendingClassification(requestData.sessionId, requestData.userId, null, null);
             const response = await this.answerThatSentToOperator(requestData, traceId, 'action_not_supported');
             return this.completeResponse(response, started, traceId);
         }
 
         if (NeedOrderDetailsCategories.includes(category)) {
             if (!requestData.orderId) {
+                await this.sessionRepository.updatePendingClassification(requestData.sessionId, requestData.userId, category, intent);
                 const response = await this.answerThatNeedOrderInfo(requestData);
                 return this.completeResponse(response, started, traceId);
             }
@@ -95,14 +112,16 @@ export class SupportService implements ISupportService {
             orderContext = orderInfo;
             context += orderInfo;
         } else if (category === RequestCategory.human_agent) {
+                await this.sessionRepository.updatePendingClassification(requestData.sessionId, requestData.userId, null, null);
                 const response = await this.answerThatSentToOperator(requestData, traceId, 'human_agent_intent');
                 return this.completeResponse(response, started, traceId);
         }
 
+        await this.sessionRepository.updatePendingClassification(requestData.sessionId, requestData.userId, null, null);
         const response = await this.answerAI(
             requestData,
             context,
-            classification.intent,
+            intent,
             traceId,
             orderContext,
         );
