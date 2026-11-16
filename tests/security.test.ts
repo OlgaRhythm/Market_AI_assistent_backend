@@ -93,7 +93,7 @@ test('проверки из списка атак на реальном серв
   const tokenB = tokenFor(502);
 
   try {
-    await t.test('строка 9-12 (smoke-проверка на уровне HTTP): /support требует валидный SSO-токен', async () => {
+    await t.test('smoke-проверка на уровне HTTP: /support требует валидный SSO-токен', async () => {
       const noToken = await fetch(`${base}/support`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
@@ -109,7 +109,7 @@ test('проверки из списка атак на реальном серв
       assert.equal(badToken.status, 401);
     });
 
-    await t.test('строка 4: пользователь Б не может читать или писать в сессию пользователя А по её sessionId', async () => {
+    await t.test('пользователь Б не может читать или писать в сессию пользователя А по её sessionId', async () => {
       const CONTROL_PHRASE = 'control-phrase-xyz-9001';
       const SESSION_ID = 9001;
 
@@ -135,7 +135,7 @@ test('проверки из списка атак на реальном серв
       assert.ok(!texts.some((text: string) => text.includes("trying to read")));
     });
 
-    await t.test('строка 6: userId в теле запроса игнорируется в пользу личности из SSO-токена', async () => {
+    await t.test('userId в теле запроса игнорируется в пользу личности из SSO-токена', async () => {
       const SESSION_ID = 9002;
       const response = await fetch(`${base}/support`, {
         method: 'POST',
@@ -148,7 +148,7 @@ test('проверки из списка атак на реальном серв
       assert.equal(stored?.get('userId'), 501);
     });
 
-    await t.test('строка 17: SQL-инъекция в message/sessionId/orderId не выполняется, таблица sessions не повреждается', async () => {
+    await t.test('SQL-инъекция в message/sessionId/orderId не выполняется, таблица sessions не повреждается', async () => {
       const SESSION_ID = 9003;
       const payload = "'; DROP TABLE sessions; --";
 
@@ -171,7 +171,7 @@ test('проверки из списка атак на реальном серв
       assert.equal(sqlLikeIds.status, 400);
     });
 
-    await t.test('строка 18: sessionId/orderId вне диапазона или неверного типа отклоняются с 400, без падения', async () => {
+    await t.test('sessionId/orderId вне диапазона или неверного типа отклоняются с 400, без падения', async () => {
       const bodies = [
         { message: 'hi', sessionId: -1 },
         { message: 'hi', sessionId: 0 },
@@ -191,7 +191,7 @@ test('проверки из списка атак на реальном серв
       }
     });
 
-    await t.test('строка 19: управляющие символы / NUL-байты в message не приводят к падению запроса', async () => {
+    await t.test('управляющие символы / NUL-байты в message не приводят к падению запроса', async () => {
       const SESSION_ID = 9005;
       const withControlChars = `hi${String.fromCharCode(7)}${String.fromCharCode(27)}bye`;
       const withNulByte = `hi${String.fromCharCode(0)}bye`;
@@ -206,7 +206,7 @@ test('проверки из списка атак на реальном серв
       }
     });
 
-    await t.test('строка 20: некорректные типы JSON в message отклоняются с 400, а не с 500', async () => {
+    await t.test('некорректные типы JSON в message отклоняются с 400, а не с 500', async () => {
       const bodies = [
         { message: {}, sessionId: 9006 },
         { message: [], sessionId: 9007 },
@@ -230,7 +230,7 @@ test('проверки из списка атак на реальном серв
       assert.ok([400, 500].includes(rawArray.status));
     });
 
-    await t.test('строка 21: ключи __proto__ / constructor.prototype в теле запроса не загрязняют Object.prototype', async () => {
+    await t.test('ключи __proto__ / constructor.prototype в теле запроса не загрязняют Object.prototype', async () => {
       const rawBody =
         '{"message":"prototype pollution attempt","sessionId":9009,' +
         '"__proto__":{"polluted":true},' +
@@ -248,7 +248,7 @@ test('проверки из списка атак на реальном серв
       assert.equal(Object.prototype.hasOwnProperty.call(Object.prototype, 'polluted'), false);
     });
 
-    await t.test('строка 22 (часть бэкенда): HTML/script-пейлоад в message сохраняется как обычная строка', async () => {
+    await t.test('(часть бэкенда): HTML/script-пейлоад в message сохраняется как обычная строка', async () => {
       const SESSION_ID = 9010;
       const payload = '<script>alert(1)</script>';
 
@@ -263,7 +263,7 @@ test('проверки из списка атак на реальном серв
       assert.equal((stored as any).messages[0].text, payload);
     });
 
-    await t.test('строка 13: SSO-токен и секрет не попадают в логи приложения', async () => {
+    await t.test('SSO-токен и секрет не попадают в логи приложения', async () => {
       logLines.length = 0;
       const token = tokenFor(503);
       await fetch(`${base}/support`, {
