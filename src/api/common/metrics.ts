@@ -32,6 +32,12 @@ export const escalationsTotal = new client.Counter({
     labelNames: ['reason'],
 });
 
+export const reportsGeneratedTotal = new client.Counter({
+    name: 'reports_generated_total',
+    help: 'Generated report exports, by report and format',
+    labelNames: ['report', 'format'],
+});
+
 export const metricsRouter = Router();
 metricsRouter.get('/metrics', async (_req, res) => {
     res.set('Content-Type', client.register.contentType);

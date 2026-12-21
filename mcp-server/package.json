@@ -1,0 +1,29 @@
+{
+  "name": "ai-assistant-mcp-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MCP server exposing AI Support Assistant capabilities as tools (Model Context Protocol)",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "ai-assistant-mcp": "dist/index.js"
+  },
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

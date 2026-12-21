@@ -8,4 +8,8 @@ export const TYPES = {
     gatewayService: Symbol.for('gatewayService'),
     orderRepository: Symbol.for('orderRepository'),
     categoryThresholdRepository: Symbol.for('categoryThresholdRepository'),
+
+    reportsController: Symbol.for('reportsController'),
+    reportsService: Symbol.for('reportsService'),
+    reportsRepository: Symbol.for('reportsRepository'),
 }

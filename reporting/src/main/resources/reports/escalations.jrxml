@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="escalations"
+              pageWidth="842"
+              pageHeight="595"
+              orientation="Landscape"
+              columnWidth="782"
+              leftMargin="30"
+              rightMargin="30"
+              topMargin="30"
+              bottomMargin="30"
+              uuid="9c4e6f8a-2b3d-4e5f-9a1b-7c8d9e0f1a2b">
+    <property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+
+    <parameter name="from" class="java.lang.String"/>
+    <parameter name="to" class="java.lang.String"/>
+    <parameter name="generatedAt" class="java.lang.String"/>
+    <parameter name="totalSessions" class="java.lang.String"/>
+    <parameter name="closedSessions" class="java.lang.String"/>
+    <parameter name="openSessions" class="java.lang.String"/>
+    <parameter name="operatorSessions" class="java.lang.String"/>
+    <parameter name="unresolvedSessions" class="java.lang.String"/>
+    <parameter name="escalationShare" class="java.lang.String"/>
+
+    <field name="sessionId" class="java.lang.String">
+        <fieldDescription>ID сессии</fieldDescription>
+    </field>
+    <field name="createdAt" class="java.lang.String">
+        <fieldDescription>Создана (UTC)</fieldDescription>
+    </field>
+    <field name="statusLabel" class="java.lang.String">
+        <fieldDescription>Статус</fieldDescription>
+    </field>
+    <field name="ageLabel" class="java.lang.String">
+        <fieldDescription>В работе</fieldDescription>
+    </field>
+    <field name="messagesCount" class="java.lang.String">
+        <fieldDescription>Сообщений</fieldDescription>
+    </field>
+    <field name="lastMessage" class="java.lang.String">
+        <fieldDescription>Последнее сообщение</fieldDescription>
+    </field>
+
+    <title>
+        <band height="124" splitType="Stretch">
+            <staticText>
+                <reportElement x="0" y="0" width="782" height="30" uuid="9c4e6f8a-0001-4e5f-9a1b-7c8d9e0f1a2b"/>
+                <textElement>
+                    <font fontName="DejaVu Sans" size="18" isBold="true"/>
+                </textElement>
+                <text><![CDATA[AI Support Assistant — Эскалации и незакрытые обращения]]></text>
+            </staticText>
+
+            <textField>
+                <reportElement x="0" y="34" width="420" height="18" uuid="9c4e6f8a-0002-4e5f-9a1b-7c8d9e0f1a2b"/>
+                <textElement>
+                    <font fontName="DejaVu Sans" size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Период: " + $P{from} + " — " + $P{to}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="440" y="34" width="342" height="18" uuid="9c4e6f8a-0003-4e5f-9a1b-7c8d9e0f1a2b"/>
+                <textElement textAlignment="Right">
+                    <font fontName="DejaVu Sans" size="10"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Сформирован (UTC): " + $P{generatedAt}]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="0" y="62" width="130" height="20" uuid="9c4e6f8a-0004-4e5f-9a1b-7c8d9e0f1a2b"/>
+                <textElement>
+                    <font fontName="DejaVu Sans" size="9" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Сессий: " + $P{totalSessions}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="130" y="62" width="130" height="20" uuid="9c4e6f8a-0005-4e5f-9a1b-7c8d9e0f1a2b"/>
+                <textElement>
+                    <font fontName="DejaVu Sans" size="9" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Эскалаций: " + $P{operatorSessions}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="260" y="62" width="130" height="20" uuid="9c4e6f8a-0006-4e5f-9a1b-7c8d9e0f1a2b"/>
+                <textElement>
+                    <font fontName="DejaVu Sans" size="9" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Открыто: " + $P{openSessions}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="390" y="62" width="130" height="20" uuid="9c4e6f8a-0007-4e5f-9a1b-7c8d9e0f1a2b"/>
+                <textElement>
+                    <font fontName="DejaVu Sans" size="9" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Закрыто: " + $P{closedSessions}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="520" y="62" width="130" height="20" uuid="9c4e6f8a-0008-4e5f-9a1b-7c8d9e0f1a2b"/>
+                <textElement>
+                    <font fontName="DejaVu Sans" size="9" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Не закрыто: " + $P{unresolvedSessions}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="650" y="62" width="132" height="20" uuid="9c4e6f8a-0009-4e5f-9a1b-7c8d9e0f1a2b"/>
+                <textElement>
+                    <font fontName="DejaVu Sans" size="9" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Доля эскалаций: " + $P{escalationShare}]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+
+    <columnHeader>
+        <band height="26" splitType="Stretch">
+            <rectangle>
+                <reportElement x="0" y="0" width="782" height="26" backcolor="#E9ECF2" mode="Opaque" uuid="9c4e6f8a-0010-4e5f-9a1b-7c8d9e0f1a2b"/>
+            </rectangle>
+            <staticText>
+                <reportElement x="4" y="4" width="96" height="18" uuid="9c4e6f8a-0011-4e5f-9a1b-7c8d9e0f1a2b"/>
+                <textElement>
+                    <font fontName="DejaVu Sans" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[ID сессии]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="104" y="4" width="126" height="18" uuid="9c4e6f8a-0012-4e5f-9a1b-7c8d9e0f1a2b"/>
+                <textElement>
+                    <font fontName="DejaVu Sans" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Создана (UTC)]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="234" y="4" width="100" height="18" uuid="9c4e6f8a-0013-4e5f-9a1b-7c8d9e0f1a2b"/>
+                <textElement>
+                    <font fontName="DejaVu Sans" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Статус]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="338" y="4" width="96" height="18" uuid="9c4e6f8a-0014-4e5f-9a1b-7c8d9e0f1a2b"/>
+                <textElement>
+                    <font fontName="DejaVu Sans" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[В работе]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="438" y="4" width="76" height="18" uuid="9c4e6f8a-0015-4e5f-9a1b-7c8d9e0f1a2b"/>
+                <textElement>
+                    <font fontName="DejaVu Sans" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Сообщений]]></text>
+            </staticText>
+            <staticText>
+                <reportElement x="518" y="4" width="264" height="18" uuid="9c4e6f8a-0016-4e5f-9a1b-7c8d9e0f1a2b"/>
+                <textElement>
+                    <font fontName="DejaVu Sans" size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Последнее сообщение]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="22" splitType="Stretch">
+            <textField>
+                <reportElement x="4" y="2" width="96" height="18" uuid="9c4e6f8a-0020-4e5f-9a1b-7c8d9e0f1a2b">
+                <property name="net.sf.jasperreports.export.csv.column.name" value="ID сессии"/>
+                </reportElement>
+                <textElement>
+                    <font fontName="DejaVu Sans" size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{sessionId}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="104" y="2" width="126" height="18" uuid="9c4e6f8a-0021-4e5f-9a1b-7c8d9e0f1a2b">
+                <property name="net.sf.jasperreports.export.csv.column.name" value="Создана (UTC)"/>
+                </reportElement>
+                <textElement>
+                    <font fontName="DejaVu Sans" size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{createdAt}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="234" y="2" width="100" height="18" uuid="9c4e6f8a-0022-4e5f-9a1b-7c8d9e0f1a2b">
+                <property name="net.sf.jasperreports.export.csv.column.name" value="Статус"/>
+                </reportElement>
+                <textElement>
+                    <font fontName="DejaVu Sans" size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{statusLabel}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="338" y="2" width="96" height="18" uuid="9c4e6f8a-0023-4e5f-9a1b-7c8d9e0f1a2b">
+                <property name="net.sf.jasperreports.export.csv.column.name" value="В работе"/>
+                </reportElement>
+                <textElement>
+                    <font fontName="DejaVu Sans" size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{ageLabel}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="438" y="2" width="76" height="18" uuid="9c4e6f8a-0024-4e5f-9a1b-7c8d9e0f1a2b">
+                <property name="net.sf.jasperreports.export.csv.column.name" value="Сообщений"/>
+                </reportElement>
+                <textElement>
+                    <font fontName="DejaVu Sans" size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{messagesCount}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement x="518" y="2" width="264" height="18" uuid="9c4e6f8a-0025-4e5f-9a1b-7c8d9e0f1a2b">
+                <property name="net.sf.jasperreports.export.csv.column.name" value="Последнее сообщение"/>
+                </reportElement>
+                <textElement>
+                    <font fontName="DejaVu Sans" size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{lastMessage}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+</jasperReport>

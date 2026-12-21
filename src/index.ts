@@ -6,6 +6,7 @@ import 'dotenv/config';
 import { container } from './container';
 import { TYPES } from './types';
 import { SupportController } from './api/support/support.controller';
+import { ReportsController } from './api/reports/reports.controller';
 import { sequelize } from './database/dbconfig';
 import { BdCongigClass as BdPrepareClass } from './database/dbprepare';
 import { traceIdMiddleware, log } from './api/common/trace';
@@ -34,8 +35,10 @@ const app = express();
   });
 
   const helloController = container.get<SupportController>(TYPES.supportController);
+  const reportsController = container.get<ReportsController>(TYPES.reportsController);
 
   app.use(helloController.router);
+  app.use(reportsController.router);
 
   app.use((err: Error, req: express.Request, res: express.Response, next: express.NextFunction) => {
     log(req.traceId ?? 'unknown', 'unhandled error', { message: err.message, stack: err.stack }, 'error');

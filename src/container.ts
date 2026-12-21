@@ -16,6 +16,10 @@ import { IOrderRepository } from './api/order/order.repository.interface';
 import { OrderRepository } from './api/order/order.repository';
 import { ICategoryThresholdRepository } from './api/common/categoryThreshold.repository.interface';
 import { CategoryThresholdRepository } from './api/common/categoryThreshold.repository';
+import { ReportsController } from './api/reports/reports.controller';
+import { ReportsService } from './api/reports/reports.service';
+import { ReportsRepository } from './api/reports/reports.repository';
+import { IReportsRepository } from './api/reports/reports.repository.interface';
 
 const container = new Container();
 
@@ -29,6 +33,10 @@ container.bind<IGatewayService>(TYPES.gatewayService).to(GatewayService);
 container.bind<IMessageRepository>(TYPES.messageRepository).to(MessageRepository);
 container.bind<IOrderRepository>(TYPES.orderRepository).to(OrderRepository);
 container.bind<ICategoryThresholdRepository>(TYPES.categoryThresholdRepository).to(CategoryThresholdRepository);
+
+container.bind<ReportsController>(TYPES.reportsController).to(ReportsController);
+container.bind<ReportsService>(TYPES.reportsService).to(ReportsService);
+container.bind<IReportsRepository>(TYPES.reportsRepository).to(ReportsRepository);
 
 
 export { container };
